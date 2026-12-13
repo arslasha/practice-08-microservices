@@ -1,0 +1,14 @@
+GET /api/suppliers/RACK-1U  →  HTTP 401  (40 ms)
+POST /oauth2/token  →  HTTP 200  (430 ms)
+scope: dispatch
+GET /api/suppliers/RACK-1U  →  HTTP 200  (196 ms)
+{
+  "sku": "RACK-1U",
+  "vendor": "NordRack",
+  "title": "Сервер 1U NVMe 4 ТБ",
+  "units": 8,
+  "price": 221500,
+  "replica": "stock-b"
+}
+GET /api/suppliers/RACK-1U  →  HTTP 200  (83 ms)
+replica: stock-a

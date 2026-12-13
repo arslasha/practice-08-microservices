@@ -1,0 +1,19 @@
+$ rabbitmqctl list_queues name messages consumers
+Timeout: 60.0 seconds ...
+Listing queues for vhost / ...
+name	messages	consumers
+rack.progress	0	1
+rack.requested	0	1
+rack.failed	0	0
+RabbitMQ   POST /api/exchanges/%2F/amq.default/publish
+{"routed":true}
+23:28:45.213 INFO  ACK queue=rack.requested {"orderId":501,"trace":"rack-1797204523"}
+23:28:45.381 INFO  ACK queue=rack.progress {"orderId":501,"revision":1,"stage":"DELIVERY_CREATED","trace":"rack-1797204523"}
+23:28:49.463 INFO  duplicate ignored order=501 trace=rack-1797204523
+GET /api/deliveries/501  →  HTTP 200  (24 ms)
+{
+  "orderId": 501,
+  "address": "Москва, пр-т Вернадского, 78",
+  "revision": 4,
+  "stage": "DELIVERED_SUCCESS"
+}

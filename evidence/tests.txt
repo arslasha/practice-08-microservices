@@ -1,0 +1,5 @@
+[INFO] Running ru.khisamutdinov.rack.OrderTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in ru.khisamutdinov.rack.OrderTest
+[INFO] Running ru.khisamutdinov.rack.DispatchTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in ru.khisamutdinov.rack.DispatchTest
+[INFO] BUILD SUCCESS

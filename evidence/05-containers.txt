@@ -1,0 +1,11 @@
+$ docker compose ps
+rack08-broker-1   running   healthy
+rack08-config-1   running   healthy
+rack08-delivery-1   running   healthy
+rack08-gateway-1   running   healthy
+rack08-identity-1   running   healthy
+rack08-orders-1   running   healthy
+rack08-stock-a-1   running   healthy
+rack08-stock-b-1   running   healthy
+
+GET /actuator/health  →  HTTP 200  (44 ms)

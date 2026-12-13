@@ -1,0 +1,10 @@
+X-Request-ID: rack-1797204523
+23:28:44.880 INFO  gateway trace=rack-1797204523 POST /api/orders
+23:28:45.099 INFO  catalog trace=rack-1797204523 sku=RACK-1U node=stock-a
+23:28:45.184 INFO  orders trace=rack-1797204523 created order=501
+23:28:45.213 INFO  ACK queue=rack.requested {"orderId":501,"trace":"rack-1797204523"}
+23:28:45.271 INFO  delivery trace=rack-1797204523 received rack.requested order=501
+23:28:45.381 INFO  ACK queue=rack.progress {"orderId":501,"revision":1,"stage":"DELIVERY_CREATED","trace":"rack-1797204523"}
+23:28:45.391 INFO  orders trace=rack-1797204523 order=501 stage=DELIVERY_CREATED
+23:28:49.429 INFO  delivery trace=rack-1797204523 received rack.requested order=501
+23:28:49.463 INFO  duplicate ignored order=501 trace=rack-1797204523
