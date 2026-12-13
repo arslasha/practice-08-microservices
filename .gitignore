@@ -1,0 +1,8 @@
+target/
+*.docx
+*.log
+.env
+.idea/
+.DS_Store
+*.mv.db
+*.trace.db
