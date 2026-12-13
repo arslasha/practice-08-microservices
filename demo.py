@@ -146,8 +146,8 @@ def check():
     save("07-broker", ["$ rabbitmqctl list_queues name messages consumers",queues,
           "RabbitMQ   POST /api/exchanges/%2F/amq.default/publish",routed,
           *[l for l in trace if "duplicate ignored" in l or "ACK queue" in l],line,pretty(same)])
-    assert request("POST","/api/orders",dict(draft,quantity=99),409)
-    assert request("POST","/api/orders",dict(draft,sku="ABSENT"),404)
+    request("POST","/api/orders",dict(draft,quantity=99),409)
+    request("POST","/api/orders",dict(draft,sku="ABSENT"),404)
     lines = ["$ docker compose stop stock-a stock-b"]
     try:
         compose("stop","stock-a","stock-b")
@@ -157,7 +157,16 @@ def check():
     finally:
         compose("start","stock-a","stock-b")
     lines.append("$ docker compose start stock-a stock-b")
-    time.sleep(10)
+    deadline = time.monotonic() + 85
+    while time.monotonic() < deadline:
+        health = compose("ps", "--format", "{{.Health}}", "stock-a", "stock-b")
+        if health.splitlines() == ["healthy", "healthy"]:
+            lines.append("stock-a, stock-b: healthy")
+            break
+        time.sleep(2)
+    else:
+        raise TimeoutError("Не все экземпляры каталога готовы")
+    time.sleep(6)  # Ождать интервал открытой цепи перед новой пробой.
     line, new = request("POST","/api/orders",draft,201)
     lines += [line+"   order="+str(new["id"]),""]
     lines += [l for l in logs("orders") if "catalog breaker" in l or "retry trace="+run in l][-6:]
