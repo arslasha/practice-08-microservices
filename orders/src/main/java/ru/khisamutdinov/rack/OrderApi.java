@@ -51,9 +51,12 @@ class OrderApi {
     Mono<Journal.Purchase> place(@RequestBody Draft draft, @RequestHeader("X-Request-ID") String trace) {
         if (!draft.valid()) return Mono.error(new ResponseStatusException(BAD_REQUEST));
         return client.get().uri("http://catalog/api/suppliers/{sku}", draft.sku())
-                .header("X-Request-ID", trace).retrieve()
-                .onStatus(s -> s.value() == 404, res -> res.releaseBody().then(Mono.empty()))
-                .bodyToMono(Quote.class)
+                .header("X-Request-ID", trace)
+                .exchangeToMono(res -> {
+                    if (res.statusCode().value() == 404) return Mono.<Quote>empty();
+                    if (res.statusCode().isError()) return res.createError();
+                    return res.bodyToMono(Quote.class);
+                })
                 .timeout(Duration.ofMillis(1200))
                 .retryWhen(Retry.fixedDelay(1, Duration.ofMillis(150)).filter(OrderApi::transientError)
                         .doBeforeRetry(r -> LoggerFactory.getLogger(OrderApi.class).warn("retry trace={}",trace))
@@ -76,6 +79,8 @@ class OrderApi {
     Flux<ServerSentEvent<Journal.Step>> events(@PathVariable long id,
             @RequestHeader(value="Last-Event-ID", defaultValue="-1") int last) {
         return get(id).flatMapMany(order -> {
+            if (last >= 4) return Flux.empty();
+            if (last < -1) return Flux.error(new ResponseStatusException(BAD_REQUEST));
             var cursor = new AtomicInteger(last);
             return Flux.defer(() -> jdbc(() -> journal.after(id, cursor.get())).flatMapMany(Flux::fromIterable))
                     .filter(step -> step.revision() == cursor.get() + 1)
