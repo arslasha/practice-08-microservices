@@ -1,12 +1,14 @@
 $ docker compose stop stock-a stock-b
-POST /api/orders  →  HTTP 503  (2636 ms)   catalog CLOSED
-POST /api/orders  →  HTTP 503  (2617 ms)   catalog OPEN
-POST /api/orders  →  HTTP 503  (23 ms)   catalog OPEN
+POST /api/orders  →  HTTP 503  (2661 ms)   catalog CLOSED
+POST /api/orders  →  HTTP 503  (2630 ms)   catalog OPEN
+POST /api/orders  →  HTTP 503  (38 ms)   catalog OPEN
 $ docker compose start stock-a stock-b
-POST /api/orders  →  HTTP 201  (164 ms)   order=502
+stock-a, stock-b: healthy
+POST /api/orders  →  HTTP 201  (112 ms)   order=505
 
-23:28:52.993 WARN  retry trace=rack-1797204523-1797204531742027000
-23:28:55.609 WARN  retry trace=rack-1797204523-1797204534378386000
-23:28:56.984 INFO  catalog breaker State transition from CLOSED to OPEN
-23:29:07.874 INFO  catalog breaker State transition from OPEN to HALF_OPEN
-23:29:07.954 INFO  catalog breaker State transition from HALF_OPEN to CLOSED
+23:42:13.352 INFO  catalog breaker State transition from HALF_OPEN to CLOSED
+23:42:22.512 WARN  retry trace=rack-1797205331-1797205341264835000
+23:42:25.161 WARN  retry trace=rack-1797205331-1797205343927547000
+23:42:26.539 INFO  catalog breaker State transition from CLOSED to OPEN
+23:42:40.617 INFO  catalog breaker State transition from OPEN to HALF_OPEN
+23:42:40.686 INFO  catalog breaker State transition from HALF_OPEN to CLOSED

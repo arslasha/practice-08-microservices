@@ -1,12 +1,12 @@
-X-Request-ID: rack-1797204523
+X-Request-ID: rack-1797205331
 {
   "sku": "RACK-1U",
   "quantity": 2,
   "address": "Москва, пр-т Вернадского, 78"
 }
-POST /api/orders  →  HTTP 201  (316 ms)
+POST /api/orders  →  HTTP 201  (404 ms)
 {
-  "id": 501,
+  "id": 504,
   "sku": "RACK-1U",
   "quantity": 2,
   "total": 443000,

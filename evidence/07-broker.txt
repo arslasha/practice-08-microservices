@@ -7,12 +7,12 @@ rack.requested	0	1
 rack.failed	0	0
 RabbitMQ   POST /api/exchanges/%2F/amq.default/publish
 {"routed":true}
-23:28:45.213 INFO  ACK queue=rack.requested {"orderId":501,"trace":"rack-1797204523"}
-23:28:45.381 INFO  ACK queue=rack.progress {"orderId":501,"revision":1,"stage":"DELIVERY_CREATED","trace":"rack-1797204523"}
-23:28:49.463 INFO  duplicate ignored order=501 trace=rack-1797204523
-GET /api/deliveries/501  →  HTTP 200  (24 ms)
+23:42:13.731 INFO  ACK queue=rack.requested {"orderId":504,"trace":"rack-1797205331"}
+23:42:13.866 INFO  ACK queue=rack.progress {"orderId":504,"revision":1,"stage":"DELIVERY_CREATED","trace":"rack-1797205331"}
+23:42:18.131 INFO  duplicate ignored order=504 trace=rack-1797205331
+GET /api/deliveries/504  →  HTTP 200  (82 ms)
 {
-  "orderId": 501,
+  "orderId": 504,
   "address": "Москва, пр-т Вернадского, 78",
   "revision": 4,
   "stage": "DELIVERED_SUCCESS"

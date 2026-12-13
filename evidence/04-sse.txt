@@ -1,8 +1,8 @@
-GET /api/orders/501/events
+GET /api/orders/504/events
 HTTP 200   text/event-stream;charset=UTF-8
 
-+0.071 s   data:{"revision":0,"stage":"CREATED"}
-+0.266 s   data:{"revision":1,"stage":"DELIVERY_CREATED"}
-+1.714 s   data:{"revision":2,"stage":"SORTING_HUB"}
-+2.730 s   data:{"revision":3,"stage":"IN_TRANSIT"}
-+3.956 s   data:{"revision":4,"stage":"DELIVERED_SUCCESS"}
++0.061 s   data:{"revision":0,"stage":"CREATED"}
++0.655 s   data:{"revision":1,"stage":"DELIVERY_CREATED"}
++2.090 s   data:{"revision":2,"stage":"SORTING_HUB"}
++3.109 s   data:{"revision":3,"stage":"IN_TRANSIT"}
++4.127 s   data:{"revision":4,"stage":"DELIVERED_SUCCESS"}

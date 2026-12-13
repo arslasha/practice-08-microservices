@@ -1,10 +1,10 @@
-GET /api/deliveries/501  →  HTTP 200  (27 ms)
+GET /api/deliveries/504  →  HTTP 200  (36 ms)
 {
-  "orderId": 501,
+  "orderId": 504,
   "address": "Москва, пр-т Вернадского, 78",
   "revision": 1,
   "stage": "DELIVERY_CREATED"
 }
-PUT /api/deliveries/501  →  HTTP 200  (30 ms)   SORTING_HUB
-PUT /api/deliveries/501  →  HTTP 200  (46 ms)   IN_TRANSIT
-PUT /api/deliveries/501  →  HTTP 200  (32 ms)   DELIVERED_SUCCESS
+PUT /api/deliveries/504  →  HTTP 200  (61 ms)   SORTING_HUB
+PUT /api/deliveries/504  →  HTTP 200  (31 ms)   IN_TRANSIT
+PUT /api/deliveries/504  →  HTTP 200  (43 ms)   DELIVERED_SUCCESS

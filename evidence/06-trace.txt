@@ -1,10 +1,10 @@
-X-Request-ID: rack-1797204523
-23:28:44.880 INFO  gateway trace=rack-1797204523 POST /api/orders
-23:28:45.099 INFO  catalog trace=rack-1797204523 sku=RACK-1U node=stock-a
-23:28:45.184 INFO  orders trace=rack-1797204523 created order=501
-23:28:45.213 INFO  ACK queue=rack.requested {"orderId":501,"trace":"rack-1797204523"}
-23:28:45.271 INFO  delivery trace=rack-1797204523 received rack.requested order=501
-23:28:45.381 INFO  ACK queue=rack.progress {"orderId":501,"revision":1,"stage":"DELIVERY_CREATED","trace":"rack-1797204523"}
-23:28:45.391 INFO  orders trace=rack-1797204523 order=501 stage=DELIVERY_CREATED
-23:28:49.429 INFO  delivery trace=rack-1797204523 received rack.requested order=501
-23:28:49.463 INFO  duplicate ignored order=501 trace=rack-1797204523
+X-Request-ID: rack-1797205331
+23:42:13.001 INFO  gateway trace=rack-1797205331 POST /api/orders
+23:42:13.325 INFO  catalog trace=rack-1797205331 sku=RACK-1U node=stock-b
+23:42:13.382 INFO  orders trace=rack-1797205331 created order=504
+23:42:13.731 INFO  ACK queue=rack.requested {"orderId":504,"trace":"rack-1797205331"}
+23:42:13.770 INFO  delivery trace=rack-1797205331 received rack.requested order=504
+23:42:13.866 INFO  ACK queue=rack.progress {"orderId":504,"revision":1,"stage":"DELIVERY_CREATED","trace":"rack-1797205331"}
+23:42:13.878 INFO  orders trace=rack-1797205331 order=504 stage=DELIVERY_CREATED
+23:42:18.102 INFO  delivery trace=rack-1797205331 received rack.requested order=504
+23:42:18.131 INFO  duplicate ignored order=504 trace=rack-1797205331
