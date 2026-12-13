@@ -1,0 +1,92 @@
+name: rack08
+x-health: &health
+  test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/actuator/health | grep -q UP"]
+  interval: 5s
+  timeout: 4s
+  retries: 20
+  start_period: 25s
+x-bus: &bus
+  SPRING_RABBITMQ_PASSWORD: ${BUS_PASSWORD:-practice-bus}
+x-supplier: &stock
+  image: rack08-supplier:local
+  build:
+    context: .
+    args: {MODULE: supplier, ARTIFACTS: "${ARTIFACTS:-source}"}
+  depends_on:
+    config: {condition: service_healthy}
+  healthcheck: *health
+services:
+  broker:
+    image: rabbitmq:4-management-alpine
+    hostname: broker
+    environment:
+      RABBITMQ_DEFAULT_USER: rack
+      RABBITMQ_DEFAULT_PASS: ${BUS_PASSWORD:-practice-bus}
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "+S 2:2"
+    volumes: ["rabbit:/var/lib/rabbitmq"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 6s
+      retries: 15
+  config:
+    image: rack08-config:local
+    build:
+      context: .
+      args: {MODULE: config, ARTIFACTS: "${ARTIFACTS:-source}"}
+    healthcheck: *health
+  identity:
+    image: rack08-identity:local
+    build:
+      context: .
+      args: {MODULE: identity, ARTIFACTS: "${ARTIFACTS:-source}"}
+    environment:
+      DISPATCH_SECRET: ${DISPATCH_SECRET:-practice-console}
+    healthcheck: *health
+  stock-a:
+    <<: *stock
+    hostname: stock-a
+    volumes: ["catalog-a:/data"]
+  stock-b:
+    <<: *stock
+    hostname: stock-b
+    volumes: ["catalog-b:/data"]
+  orders:
+    image: rack08-orders:local
+    build:
+      context: .
+      args: {MODULE: orders, ARTIFACTS: "${ARTIFACTS:-source}"}
+    environment: *bus
+    depends_on:
+      config: {condition: service_healthy}
+      broker: {condition: service_healthy}
+    volumes: ["purchases:/data"]
+    healthcheck: *health
+  delivery:
+    image: rack08-delivery:local
+    build:
+      context: .
+      args: {MODULE: delivery, ARTIFACTS: "${ARTIFACTS:-source}"}
+    environment: *bus
+    depends_on:
+      config: {condition: service_healthy}
+      broker: {condition: service_healthy}
+      orders: {condition: service_healthy}
+    volumes: ["shipments:/data"]
+    healthcheck: *health
+  gateway:
+    image: rack08-gateway:local
+    build:
+      context: .
+      args: {MODULE: gateway, ARTIFACTS: "${ARTIFACTS:-source}"}
+    ports: ["127.0.0.1:8188:8080"]
+    depends_on:
+      config: {condition: service_healthy}
+      identity: {condition: service_healthy}
+    healthcheck: *health
+volumes:
+  rabbit:
+  catalog-a:
+  catalog-b:
+  purchases:
+  shipments:

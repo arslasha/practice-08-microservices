@@ -1,0 +1,7 @@
+.git
+*.docx
+.env
+screenshots
+evidence
+**/target/*
+!**/target/app.jar
