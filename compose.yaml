@@ -1,6 +1,7 @@
 name: rack08
 x-health: &health
-  test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/actuator/health | grep -q UP"]
+  test: >-
+    wget -qO- http://127.0.0.1:8080/actuator/health | grep -q '"status":"UP"'
   interval: 5s
   timeout: 4s
   retries: 20
