@@ -1,0 +1,15 @@
+$ kubectl -n rack08 get pods  (NAME, READY, PHASE)
+NAME                        READY   PHASE
+broker-8647cb8cd8-8khh7     true    Running
+config-77868799d-lwm9w      true    Running
+delivery-595d7c4479-wkpgp   true    Running
+gateway-cdc5b45fd-rd7xq     true    Running
+identity-5f948d97c-4q9ch    true    Running
+orders-d6c9f9fdc-sdzxx      true    Running
+stock-a-999f5fb99-dx9f8     true    Running
+stock-b-8664f5df69-567mx    true    Running
+
+POST /oauth2/token  →  HTTP 200  (245 ms)
+POST /api/orders  →  HTTP 201  (601 ms)
+GET /api/deliveries/501  →  HTTP 200  (65 ms)
+stage: DELIVERY_CREATED
