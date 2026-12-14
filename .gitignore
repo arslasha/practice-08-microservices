@@ -1,6 +1,5 @@
 target/
 *.docx
-!Практика_08_Хисамутдинов_А.docx
 *.log
 .env
 .idea/
